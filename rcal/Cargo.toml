@@ -9,6 +9,7 @@ repository = "https://github.com/frA-GRA/rcal"
 
 [package]
 name = "rcal"
+links = "rcal"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

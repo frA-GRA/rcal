@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 use quick_xml::events::Event;
 use quick_xml::reader::Reader;
 
+include!("build/schema_version.rs");
+
 fn main() {
     println!("cargo::rerun-if-env-changed=RCAL_XSD_PATH");
     println!("cargo::rerun-if-env-changed=RCAL_SCHEMA_VERSION");
@@ -87,7 +89,7 @@ fn main() {
         &mut std::collections::HashSet::new(),
     );
 
-    emit_schema_cfgs(&schema);
+    emit_version_cfgs(schema.version.as_deref());
 
     if let Ok(schema_version) = std::env::var("RCAL_SCHEMA_VERSION") {
         println!("cargo::rustc-env=RCAL_SCHEMA_VERSION={schema_version}");
@@ -625,32 +627,25 @@ fn attr(e: &quick_xml::events::BytesStart, key: &str) -> Option<String> {
 // Code generator
 // ════════════════════════════════════════════════════════════════════════════
 
-/// Emit cfg flags describing schema-dependent struct shapes used by hand-written
-/// extension code (e.g. `security_info_ext.rs`). Based on the fields present, not the
-/// schema version.
-fn emit_schema_cfgs(schema: &Schema) {
-    println!("cargo::rustc-check-cfg=cfg(uci_security_cui_basic)");
-    println!("cargo::rustc-check-cfg=cfg(uci_sci_controls_choice)");
-    let Some(sec) = schema
-        .complex_types
-        .iter()
-        .find(|ct| ct.name == "SecurityInformationType")
-    else {
-        return;
-    };
-    if sec.fields.iter().any(|f| f.name == "CUI_Basic") {
-        println!("cargo::rustc-cfg=uci_security_cui_basic");
+/// Emit schema version cfgs (see `build/schema_version.rs`) for hand-written code, and
+/// export them as `DEP_RCAL_CFGS` / `DEP_RCAL_CHECK_CFGS` so dependent build scripts can
+/// re-emit them.
+fn emit_version_cfgs(version: Option<&str>) {
+    let check = check_cfgs();
+    for c in &check {
+        println!("cargo::rustc-check-cfg={c}");
     }
-    if let Some(f) = sec.fields.iter().find(|f| f.name == "SCI_Controls") {
-        let (_, local) = schema.resolver.resolve_pair(&f.type_);
-        if schema
-            .complex_types
-            .iter()
-            .any(|ct| ct.name == local && ct.is_choice)
-        {
-            println!("cargo::rustc-cfg=uci_sci_controls_choice");
-        }
+    let cfgs = version.map(version_cfgs).unwrap_or_default();
+    if let Some(v) = version
+        && uci_version(v).is_none()
+    {
+        println!("cargo::warning=Unknown schema version {v:?}; add it to build/schema_version.rs");
     }
+    for c in &cfgs {
+        println!("cargo::rustc-cfg={c}");
+    }
+    println!("cargo::metadata=cfgs={}", cfgs.join(";"));
+    println!("cargo::metadata=check_cfgs={}", check.join(";"));
 }
 
 fn generate_types(schema: &Schema, out_dir: &Path, subset: Option<&HashSet<String>>) {
