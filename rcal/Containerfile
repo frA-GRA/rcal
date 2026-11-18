@@ -1,0 +1,29 @@
+# This builds the various rcal tools in a container.
+# By default it uses the minimal UCI 2.5 schema (used for tests and examples)
+# so you probably want to specify a schema to use. It's suggested you use the
+# ASB version (derived from the schema) or somehting similar as an image tag
+# so you can distinguish different builds. YMMV
+# 
+
+# Builder image
+# 
+FROM rust:slim-bookworm AS builder
+ARG SCHEMA_PATH="./schema"
+ARG SCHEMA_NAME="UCI_Minimal_v2_5_0.xsd"
+
+WORKDIR /build
+COPY . .
+COPY ${SCHEMA_PATH}/${SCHEMA_NAME} /build/
+RUN RCAL_XSD_PATH=/build/${SCHEMA_NAME} \
+    cargo build --release --bins --all-features
+
+# Final image
+# volume mount a calconfig to /app/CALConfig.toml to use. Or
+# build a child image and overwrite that file.
+# 
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY --from=builder /build/target/release/asb_dump /app/asb_dump
+COPY --from=builder /build/target/release/asb_view /app/asb_view
+COPY --from=builder /build/target/release/cal_bridge /app/cal_bridge
+ENV RCAL_CALCONFIG_PATH=/app/CALConfig.toml
