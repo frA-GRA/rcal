@@ -7,6 +7,21 @@ use quick_xml::reader::Reader;
 
 include!("build/schema_version.rs");
 
+/// Reads an attribute without expanding XML entity/character references.
+fn attr_raw(e: &quick_xml::events::BytesStart, key: &str) -> Option<String> {
+    e.attributes().find_map(|a| {
+        let a = a.ok()?;
+
+        if local_name(a.key.as_ref()) != key {
+            return None;
+        }
+
+        std::str::from_utf8(a.value.as_ref())
+            .ok()
+            .map(str::to_owned)
+    })
+}
+
 fn main() {
     println!("cargo::rerun-if-env-changed=RCAL_XSD_PATH");
     println!("cargo::rerun-if-env-changed=RCAL_SCHEMA_VERSION");
@@ -436,7 +451,7 @@ fn parse_xsd_file(
                     }
                     "pattern" => {
                         if in_restriction {
-                            current_facets.pattern = attr(e, "value");
+                            current_facets.pattern = attr_raw(e, "value");
                         }
                     }
                     "minInclusive" => {
@@ -1399,7 +1414,7 @@ fn gen_field_validation(
         // Pattern check
         if let Some(pattern) = &facets.pattern {
             let static_name = format!("PATTERN_{}", snake(&f.name).to_uppercase());
-            let pattern_escaped = pattern.replace('\\', "\\\\").replace('"', "\\\"");
+            let pattern_escaped = pattern.replace('\\', "\\\\").replace('"', "\\\"").replace("\n\r", "\n");
             if is_opt {
                 out.push_str(&format!(
                     "    if let Some(ref _v) = self.{field_name} {{\n\

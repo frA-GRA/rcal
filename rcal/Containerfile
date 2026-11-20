@@ -8,21 +8,22 @@
 # Builder image
 # 
 FROM rust:slim-bookworm AS builder
-ARG SCHEMA_PATH="./schema"
 ARG SCHEMA_NAME="UCI_Minimal_v2_5_0.xsd"
 
 WORKDIR /build
 COPY . .
-COPY ${SCHEMA_PATH}/${SCHEMA_NAME} /build/
-RUN RCAL_XSD_PATH=/build/${SCHEMA_NAME} \
-    cargo build --release --bins --all-features
+RUN RCAL_XSD_PATH=/build/schema/${SCHEMA_NAME} \
+    cargo build --release --bins --all-features; \
+    cp /build/schema/${SCHEMA_NAME} /build/        # this is needed if the schema is a volume mount as it won't be mounted in the final image buildj
 
 # Final image
 # volume mount a calconfig to /app/CALConfig.toml to use. Or
 # build a child image and overwrite that file.
 # 
 FROM debian:bookworm-slim
+ARG SCHEMA_NAME
 WORKDIR /app
+COPY --from=builder /build/${SCHEMA_NAME} /app/
 COPY --from=builder /build/target/release/asb_dump /app/asb_dump
 COPY --from=builder /build/target/release/asb_view /app/asb_view
 COPY --from=builder /build/target/release/cal_bridge /app/cal_bridge
