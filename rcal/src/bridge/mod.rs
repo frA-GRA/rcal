@@ -52,7 +52,7 @@ use crate::uci::{CalMessage, CalResult};
 /// bridges.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 #[serde(transparent)]
-pub struct BridgeMsg(serde_json::Value);
+pub struct BridgeMsg(pub serde_json::Value);
 
 impl CalMessage for BridgeMsg {
     fn message_type_name() -> QName {
