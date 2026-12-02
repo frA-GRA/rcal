@@ -50,4 +50,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-          RCAL_XSD_PATH:  ${{ github.workspace }}/schema/UCI_Minimal_v2_5_0.xsd
+          RCAL_XSD_PATH:  ${{ github.workspace }}/rcal/rcal/rcal/schema/UCI_Minimal_v2_5_0.xsd
