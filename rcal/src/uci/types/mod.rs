@@ -1,7 +1,7 @@
 //! Namespace for all generated OMS UCI types.
 //!
-//! Message element and types are in the form [`SystemStatus_`] but the associated
-//! trait [`SystemStatus`] should be used everywhere except when creating a message.
+//! Message types are in the form [`crate::uci::types::SystemStatusMT_`] but the associated
+//! trait [`crate::uci::types::SystemStatusMT`] should be used everywhere except when creating a message.
 //!
 //! Optionally, extension traits can be added which add static, predefined methods
 //! to a type. Useful for returning strings that combine multiple elements, etc.

@@ -5,7 +5,7 @@
 //!
 //! Config path: `RCAL_CALCONFIG_PATH` env var, or `./CALConfig.toml`.
 //!
-//! Usage: asb_dump [FILE]
+//! Usage: asb_dump \[File\]
 //!   Without FILE: print cargo-tree style hierarchy to stdout.
 //!   With FILE: write RcalMessageRecord XML records to FILE; print message-count
 //!              statistics to stdout (at most once per 5 s, only when counts changed).

@@ -1,4 +1,4 @@
-//! Extension methods for [`SecurityInformationType`]
+//! Extension methods for [`crate::uci::types::SecurityInformationType`]
 //!
 //! The shape of `SecurityInformationType` differs between schemas (e.g. UCI 2.5 vs. the
 //! UCI 2.3-based A-GRA schema). UCI 2.5 (`uci_ge_2_5`) has `CUI_Basic` and enum
@@ -8,9 +8,9 @@
 use super::SCI_ControlsChoiceType_;
 use super::{ReleasableToChoiceType_, SecurityInformationType_};
 
-/// Extension trait for [`SecurityInformation`]
+/// Extension trait for [`crate::uci::types::SecurityInformationType`]
 pub trait SecurityInformationExt {
-    /// Render a US classification banner string from a [`SecurityInformationType`].
+    /// Render a US classification banner string from a [`crate::uci::types::SecurityInformationType`].
     ///
     /// Format: `CLASSIFICATION[//SCI1/SCI2][//SAR-ID][//DISSEM1/DISSEM2][ TO REL1, REL2]`
     ///
