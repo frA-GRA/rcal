@@ -97,7 +97,8 @@ fn main() {
     } else {
         let Some(ref v) = schema.version else {
             println!(
-                "cargo::error=XSD has no version= attribute; set RCAL_SCHEMA_VERSION to override"
+                "cargo::error=XSD has no version= attribute; set RCAL_SCHEMA_VERSION to override. RCAL_XSD_PATH={}",
+                xsd_path
             );
             return;
         };
