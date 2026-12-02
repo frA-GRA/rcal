@@ -38,12 +38,8 @@ fn global_element_string_pattern_checks() {
 
     msg.message_data_mut()
         .model_set("123456789012345678901234567890123".to_string());
-    if !msg.is_valid().is_err() {
-        panic!("Matched invalid regexp");
-    }
+    msg.is_valid().unwrap_err();
 
     msg.message_data_mut().model_set("Foo\x7f".to_string());
-    if !msg.is_valid().is_err() {
-        panic!("Matched invalid regexp");
-    }
+    msg.is_valid().unwrap_err();
 }
