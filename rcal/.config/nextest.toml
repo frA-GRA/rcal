@@ -1,0 +1,6 @@
+[profile.default]
+test-threads = 1
+
+[[profile.default.overrides]]
+filter = 'binary(regexp_patterns)'
+env = { RCAL_XSD_PATH = "schemas/A-GRA_Minimal-v6_0_a.xsd" }

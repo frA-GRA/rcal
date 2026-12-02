@@ -1,10 +1,10 @@
 //! Extension methods for [`SecurityInformationType`]
 //!
 //! The shape of `SecurityInformationType` differs between schemas (e.g. UCI 2.5 vs. the
-//! UCI 2.3-based A-GRA schema). `build.rs` inspects the generated fields and sets
-//! `uci_security_cui_basic` / `uci_sci_controls_choice` so this code matches the schema.
+//! UCI 2.3-based A-GRA schema). UCI 2.5 (`uci_ge_2_5`) has `CUI_Basic` and enum
+//! `SCI_Controls`; older schemas have no `CUI_Basic` and a choice `SCI_Controls`.
 
-#[cfg(uci_sci_controls_choice)]
+#[cfg(not(uci_ge_2_5))]
 use super::SCI_ControlsChoiceType_;
 use super::{ReleasableToChoiceType_, SecurityInformationType_};
 
@@ -25,9 +25,9 @@ impl SecurityInformationExt for SecurityInformationType_ {
         use ReleasableToChoiceType_;
 
         let class_str = self.classification.as_str().unwrap_or("U");
-        #[cfg(uci_security_cui_basic)]
+        #[cfg(uci_ge_2_5)]
         let cui = !self.cuibasic.is_empty();
-        #[cfg(not(uci_security_cui_basic))]
+        #[cfg(not(uci_ge_2_5))]
         let cui = false;
         let banner_class = if cui && class_str == "U" {
             "CUI"
@@ -38,9 +38,9 @@ impl SecurityInformationExt for SecurityInformationType_ {
         let mut banner = banner_class.to_string();
 
         // SCI controls: //SCI1/SCI2/…
-        #[cfg(not(uci_sci_controls_choice))]
+        #[cfg(uci_ge_2_5)]
         let sci: Vec<&str> = self.scicontrols.iter().filter_map(|v| v.as_str()).collect();
-        #[cfg(uci_sci_controls_choice)]
+        #[cfg(not(uci_ge_2_5))]
         let sci: Vec<&str> = self
             .scicontrols
             .iter()
@@ -129,7 +129,7 @@ mod test {
         assert_eq!(si.security_banner(), "S//NF TO USA");
     }
 
-    #[cfg(uci_security_cui_basic)]
+    #[cfg(uci_ge_2_5)]
     #[test]
     fn cui_basic_replaces_unclassified() {
         let mut si = SecurityInformationType_::default();
@@ -138,7 +138,7 @@ mod test {
         assert_eq!(si.security_banner(), "CUI");
     }
 
-    #[cfg(not(uci_sci_controls_choice))]
+    #[cfg(uci_ge_2_5)]
     #[test]
     fn sci_controls_enum() {
         let mut si = SecurityInformationType_::default();
@@ -148,7 +148,7 @@ mod test {
         assert_eq!(si.security_banner(), "TS//BUR");
     }
 
-    #[cfg(uci_sci_controls_choice)]
+    #[cfg(not(uci_ge_2_5))]
     #[test]
     fn sci_controls_choice_sub_compartment() {
         let mut si = SecurityInformationType_::default();

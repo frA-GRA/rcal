@@ -13,7 +13,7 @@ generates only the Rust types your application actually needs, reducing compile 
 ## Usage
 
 ```sh
-cargo run --manifest-path rcal/xsd-subset/Cargo.toml -- <input.xsd> <output.xsd> [types...]
+cargo run --manifest-path rcal/xsd-subset/Cargo.toml -- --schema <input.xsd> --output <output.xsd> [types...]
 ```
 
 Set `RCAL_SCHEMA_PATH` to the output file path when building `rcal`:
