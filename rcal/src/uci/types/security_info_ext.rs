@@ -111,40 +111,46 @@ mod test {
 
     #[test]
     fn plain_classification() {
-        let mut si = SecurityInformationType_::default();
-        si.classification = ClassificationEnum::S;
+        let si = SecurityInformationType_ {
+            classification: ClassificationEnum::S,
+            ..Default::default()
+        };
         assert_eq!(si.security_banner(), "S");
     }
 
     #[test]
     fn dissem_and_releasable_to() {
-        let mut si = SecurityInformationType_::default();
-        si.classification = ClassificationEnum::S;
-        si.dissemination_controls
-            .push(DisseminationControlsEnum::Nf);
-        si.releasable_to
-            .push(ReleasableToChoiceType_::GovernmentIdentifier {
+        let si = SecurityInformationType_ {
+            classification: ClassificationEnum::S,
+            dissemination_controls: vec![DisseminationControlsEnum::Nf].into(),
+            releasable_to: vec![ReleasableToChoiceType_::GovernmentIdentifier {
                 inner: ReleasableToEnum::Usa,
-            });
+            }]
+            .into(),
+            ..Default::default()
+        };
         assert_eq!(si.security_banner(), "S//NF TO USA");
     }
 
     #[cfg(uci_ge_2_5)]
     #[test]
     fn cui_basic_replaces_unclassified() {
-        let mut si = SecurityInformationType_::default();
-        si.classification = ClassificationEnum::U;
-        si.cuibasic.push(crate::uci::types::CUI_BasicEnum::Adpo);
+        let si = SecurityInformationType_ {
+            classification: ClassificationEnum::U,
+            cuibasic: vec![crate::uci::types::CUI_BasicEnum::Adpo].into(),
+            ..Default::default()
+        };
         assert_eq!(si.security_banner(), "CUI");
     }
 
     #[cfg(uci_ge_2_5)]
     #[test]
     fn sci_controls_enum() {
-        let mut si = SecurityInformationType_::default();
-        si.classification = ClassificationEnum::Ts;
-        si.scicontrols
-            .push(crate::uci::types::SCI_ControlsEnum::Bur);
+        let si = SecurityInformationType_ {
+            classification: ClassificationEnum::Ts,
+            scicontrols: vec![crate::uci::types::SCI_ControlsEnum::Bur].into(),
+            ..Default::default()
+        };
         assert_eq!(si.security_banner(), "TS//BUR");
     }
 

@@ -179,12 +179,13 @@ impl CalBridge {
 
         // Phase A: create one writer per (target_cal j, topic t).
         // writers[j][t] → the writer for topic `topics[t]` on `cals[j]`.
-        let mut writers: Vec<Vec<Arc<Mutex<Box<dyn AbstractWriter<BridgeMsg>>>>>> =
-            Vec::with_capacity(n);
-        for j in 0..n {
+        type BridgeMsgWriter = Box<dyn AbstractWriter<BridgeMsg>>;
+        type ProtBridgeMsgWriter = Arc<Mutex<BridgeMsgWriter>>;
+        let mut writers: Vec<Vec<ProtBridgeMsgWriter>> = Vec::with_capacity(n);
+        for cal in self.cals.iter_mut() {
             let mut row = Vec::with_capacity(topics.len());
             for topic in &topics {
-                let w = self.cals[j].create_writer::<BridgeMsg>(topic, TopicQos::default())?;
+                let w = cal.create_writer::<BridgeMsg>(topic, TopicQos::default())?;
                 row.push(Arc::new(Mutex::new(w)));
             }
             writers.push(row);

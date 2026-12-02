@@ -502,12 +502,11 @@ mod tests {
     fn normalize_xml(xml: &[u8]) -> String {
         // Strip XML declaration, trim whitespace, canonicalize for comparison
         let s = String::from_utf8_lossy(xml);
-        let s = if let Some(idx) = s.find("?>") {
+        if let Some(idx) = s.find("?>") {
             s[idx + 2..].trim().to_string()
         } else {
             s.trim().to_string()
-        };
-        s
+        }
     }
 
     #[test]
