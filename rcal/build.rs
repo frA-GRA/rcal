@@ -48,23 +48,8 @@ fn main() {
     let xsd_path = match std::env::var("RCAL_XSD_PATH").ok() {
         Some(p) => p,
         None => {
-            use glob::glob;
-
-            let pattern = "schema/UCI_MessageDefinitions_*.xsd";
-            let mut files: Vec<String> = glob(pattern)
-                .expect("invalid glob pattern")
-                .filter_map(Result::ok)
-                .map(|path| path.to_string_lossy().into_owned())
-                .collect();
-            files.sort_by(|a, b| b.cmp(a));
-            let Some(v) = files.first() else {
-                println!(
-                    "cargo::error=Unable to find a valid schema files {:?}",
-                    files
-                );
-                return;
-            };
-            v.to_string()
+            println!("cargo::error=No schema file specified. Set RCAL_XSD_PATH");
+            return;
         }
     };
     eprintln!("XSD path={xsd_path}");
