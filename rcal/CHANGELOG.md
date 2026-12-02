@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [3.0.2] - 2026-12-02
+### Bug Fixes
+
+- **build**: Replace hand-rolled TOML parser with toml crate([`a426142`](https://github.com/frA-GRA/rcal/commit/a426142261dfbfc2889768e98032b064c5234d94))
+- **uci**: Make security_banner compile with A-GRA (UCI 2.3-based) schema([`7a42243`](https://github.com/frA-GRA/rcal/commit/7a42243e572af4665fc9215534038c1c630d29ac))
+- **rcal**: Regexp pattern testing and a change in the cal_bridge([`89236b0`](https://github.com/frA-GRA/rcal/commit/89236b02319619db57e72a039649bb2520982bd3))
+- **rcal**: Fix some clippy warnings and errors([`00501fa`](https://github.com/frA-GRA/rcal/commit/00501fa8680acc61a229b8b26dfe2505ce21a057))
+- **rcal**: Display more debug info for 'no schema version' error([`120e1c8`](https://github.com/frA-GRA/rcal/commit/120e1c8701ac4bb0ac38878c00a8156b3e461416))
+- **rcal**: Use display() instead of default formatter([`2f7f8e7`](https://github.com/frA-GRA/rcal/commit/2f7f8e719f2296292c4c26c3292746442b78468d))
+- **rcal**: Remove default XSD path and fix CI to set the correct path.([`ca6596f`](https://github.com/frA-GRA/rcal/commit/ca6596f9e62964441067ed4954541e5760e87bb9))
+### Documentation
+
+- **rcal**: Fix some doc build warnings([`73c1744`](https://github.com/frA-GRA/rcal/commit/73c17447a67f5f8990f3984102964f17359bd586))
+
+
 ## [3.0.1] - 2026-10-28
 ### Bug Fixes
 
