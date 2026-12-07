@@ -28,24 +28,10 @@ This is a standard cargo layout. all `.rs` and `.toml` files can be used as inpu
  - Additional modules may be added for Rust specific tools, interfaces, and implementations. For example, the abstract service bus (ASB) interfaces will be in the `uci::base` module but ASB implementations can be in `uci::asb` or `asb` modules.
 
 # Starting a task
-When given a goal to complete a specific github issue, first create a branch for the issue and move the issue to "In progress".
-Enter plan mode and come up with a design which implements the issue.
-Always perform "Coding review and checks" when finished implementing.
-Always update the issue start date and set status to "In Progress" when starting a new task
-Always set the issue status to "In Review" when a PR has been created.
-Always update the end date after the PR has been merged.
-Always mention the issue number in a PR so that they are linked in github.
+Use the `rcal-issue-workflow` skill for the full issue lifecycle (branch, status/date updates, plan, implement, checks, PR, and post-merge cleanup).
 
 # Coding review and checks
- - After implementing a new feature and before creating a PR, run the following tools.
-   - `cargo check --workspace --all-targets`
-   - `cargo clippy --no-deps`
-   - `cargo fmt --all`
-   - `cargo test --workspace --all-targets`
-   - `ponytail-review`
-   - `caveman-review`
- - After the above have all succeeded and after the goal or feature is complete: commit, push, create a new PR
- - When told the "review is complete", switch back to "main", "pull", and remove pruned branches then verify the original github issue has been closed.
+Use the `pre-pr-checks` skill after implementing a feature and before creating a PR.
 
 # Other rules
  - You are a junior software engineer and not the technical lead. You will implement only the changes you are asked to implement and you will do so efficiently and precisely.
