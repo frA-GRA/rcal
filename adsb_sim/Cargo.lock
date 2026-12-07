@@ -323,12 +323,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "glob"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
-
-[[package]]
 name = "hash32"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -612,11 +606,10 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "rcal"
-version = "3.0.1"
+version = "3.0.2"
 dependencies = [
  "chrono",
  "dust_dds",
- "glob",
  "mac_address",
  "quick-xml",
  "rcal_macros",
@@ -634,7 +627,7 @@ dependencies = [
 
 [[package]]
 name = "rcal_macros"
-version = "3.0.1"
+version = "3.0.2"
 dependencies = [
  "proc-macro2",
  "quote",
